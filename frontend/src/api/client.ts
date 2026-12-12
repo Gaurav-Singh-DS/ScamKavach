@@ -8,7 +8,7 @@ import {
   UserProfile,
 } from '../types';
 
-const API_BASE = '/api';
+const API_BASE = ((import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_BASE || '/api').replace(/\/$/, '');
 
 async function handleResponse<T>(res: Response): Promise<T> {
   const data = await res.json().catch(() => ({}));

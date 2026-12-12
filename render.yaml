@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: scamkavach-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DATABASE_URL
+        value: sqlite:///./scamkavach.db
+      - key: DEMO_MODE
+        value: "false"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai/
+      - key: OPENAI_MODEL
+        value: gemini-flash-lite-latest
+      - key: COMMUNITY_CONFIRM_THRESHOLD
+        value: "2"
+      - key: MAX_DAILY_REPORTS
+        value: "5"
+      - key: CORS_ORIGINS
+        value: "*"
